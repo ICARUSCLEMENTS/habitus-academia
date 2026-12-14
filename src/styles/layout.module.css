@@ -1,0 +1,110 @@
+/* Utilitários de layout compartilhados pelas páginas (proximidade / agrupamento — Gestalt). */
+.stack {
+  display: grid;
+  gap: var(--sp-5);
+  align-content: start;
+}
+.stackSm {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+}
+.grid2 {
+  display: grid;
+  gap: var(--sp-4);
+}
+.grid3 {
+  display: grid;
+  gap: var(--sp-3);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.grid4 {
+  display: grid;
+  gap: var(--sp-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cards {
+  display: grid;
+  gap: var(--sp-3);
+}
+.split {
+  display: grid;
+  gap: var(--sp-6);
+  align-items: start;
+}
+.aside {
+  display: grid;
+  gap: var(--sp-5);
+  align-content: start;
+}
+.inline {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+.muted {
+  color: var(--c-muted);
+}
+.small {
+  font-size: var(--fs-sm);
+}
+.tiny {
+  font-size: var(--fs-xs);
+  color: var(--c-subtle);
+}
+.actionsRow {
+  display: flex;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+.actionsRow > * {
+  flex: 1 1 10rem;
+}
+.footerActions {
+  display: flex;
+  gap: var(--sp-3);
+  width: 100%;
+}
+.footerActions > * {
+  flex: 1;
+}
+
+@media (min-width: 640px) {
+  .grid2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cards {
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .grid4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 22rem);
+  }
+  .aside {
+    position: sticky;
+    top: 6rem;
+  }
+  .footerActions {
+    width: auto;
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+  .footerActions > * {
+    flex: none;
+    min-width: 11rem;
+  }
+}

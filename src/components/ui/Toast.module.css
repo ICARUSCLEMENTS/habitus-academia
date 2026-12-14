@@ -1,0 +1,102 @@
+/* Notificações no topo: não cobrem a barra de ações fixa nem a navegação inferior. */
+.region {
+  position: fixed;
+  z-index: var(--z-toast);
+  left: 50%;
+  top: calc(var(--sp-3) + var(--safe-top));
+  transform: translateX(-50%);
+  width: min(26rem, calc(100vw - 1.5rem));
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  /* Centralizado sobre a área de conteúdo (descontando o menu lateral). */
+  .region {
+    left: calc(50% + var(--sidebar-w) / 2);
+    top: var(--sp-4);
+  }
+}
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--c-border-strong);
+  background: oklch(0.2 0.004 92 / 96%);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-raised);
+  position: relative;
+  overflow: hidden;
+}
+.toast[data-state="open"] { animation: toast-drop var(--dur-slow) var(--ease-spring) both; }
+@keyframes toast-drop {
+  from { opacity: 0; transform: translateY(-14px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.toast[data-state="closed"] { animation: toast-out var(--dur-base) var(--ease-in) both; }
+.icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+.success .icon { color: var(--c-success); }
+.error .icon { color: var(--c-danger); }
+.info .icon { color: var(--c-primary); }
+.text {
+  flex: 1;
+  min-width: 0;
+}
+.title {
+  font-weight: 700;
+  font-size: var(--fs-sm);
+}
+.desc {
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+  margin-top: 0.1rem;
+}
+.close {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: var(--c-muted);
+  flex-shrink: 0;
+}
+.close:hover { background: var(--c-surface); color: var(--c-fg); }
+.close svg { width: 1rem; height: 1rem; }
+.action {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--c-primary);
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--r-sm);
+  align-self: center;
+}
+.action:hover { background: var(--c-primary-a10); }
+/* Barra de tempo restante: mostra quando o aviso vai sumir */
+.timer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: currentColor;
+  opacity: 0.5;
+  transform-origin: left;
+  animation: toast-timer linear forwards;
+}
+.success .timer { color: var(--c-success); }
+.error .timer { color: var(--c-danger); }
+.info .timer { color: var(--c-primary); }
+.toast:hover .timer { animation-play-state: paused; }
+@keyframes toast-timer {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}

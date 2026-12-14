@@ -1,0 +1,128 @@
+.wrap {
+  display: grid;
+  gap: var(--sp-5);
+}
+.head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sp-4);
+  align-items: center;
+  animation: rise-in 400ms var(--ease-out) both;
+}
+.headText {
+  display: grid;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+.headLine {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+.name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2rem;
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+}
+.headMeta {
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+.follow {
+  grid-column: 1 / -1;
+}
+@media (min-width: 768px) {
+  .head {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .follow {
+    grid-column: auto;
+  }
+}
+.list {
+  list-style: none;
+  display: grid;
+  gap: var(--sp-2);
+}
+.listItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-lg);
+  background: var(--c-surface);
+  font-size: var(--fs-sm);
+}
+.listItem strong {
+  display: block;
+}
+.listItem span {
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+.schedule {
+  display: grid;
+  gap: var(--sp-2);
+}
+.scheduleRow {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-3);
+}
+.scheduleDay {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+.today {
+  color: var(--c-primary);
+}
+.evalPicker {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+.contractNo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+  color: var(--c-primary);
+}
+.measures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+}
+@media (min-width: 640px) {
+  .measures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.fieldset {
+  border: none;
+  display: grid;
+  gap: var(--sp-3);
+}
+.legend {
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--c-primary);
+}
+
+.evalBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.evalChips {
+  flex: 1 1 18rem;
+  min-width: 0;
+}

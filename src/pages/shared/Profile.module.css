@@ -1,0 +1,17 @@
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+.headText {
+  min-width: 0;
+  display: grid;
+  gap: var(--sp-1);
+}
+.name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2rem;
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+}

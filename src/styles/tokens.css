@@ -1,0 +1,110 @@
+/*
+ * Habitus Academia — tokens de design.
+ * Identidade herdada do protótipo: tema escuro, amarelo / branco / preto,
+ * títulos em Bebas Neue e textos em Barlow.
+ *
+ * Breakpoints (usados nas media queries dos módulos CSS):
+ *   mobile  < 768px
+ *   tablet  768px – 1023px
+ *   desktop ≥ 1024px   (wide ≥ 1440px)
+ */
+:root {
+  color-scheme: dark;
+
+  /* Cores */
+  --c-stage: oklch(0.08 0 0);
+  --c-bg: oklch(0.12 0 0);
+  --c-card: oklch(0.18 0.004 92);
+  --c-surface: oklch(0.23 0.006 92);
+  --c-surface-hover: oklch(0.27 0.008 92);
+  --c-fg: oklch(0.98 0 0);
+  --c-muted: oklch(0.72 0.01 92);
+  --c-subtle: oklch(0.58 0.01 92);
+  --c-primary: oklch(0.83 0.15 92);
+  --c-primary-glow: oklch(0.89 0.14 99);
+  --c-primary-fg: oklch(0.15 0 0);
+  --c-accent: oklch(0.3 0.05 92);
+  --c-success: oklch(0.74 0.17 150);
+  --c-success-fg: oklch(0.15 0 0);
+  --c-warning: oklch(0.8 0.15 75);
+  --c-danger: oklch(0.68 0.2 25);
+  --c-danger-fg: oklch(0.99 0 0);
+  --c-border: oklch(1 0 0 / 9%);
+  --c-border-strong: oklch(1 0 0 / 16%);
+  --c-input: oklch(1 0 0 / 14%);
+  --c-overlay: oklch(0 0 0 / 70%);
+  --c-sidebar: oklch(0.15 0.004 92);
+
+  --c-primary-a10: oklch(0.83 0.15 92 / 10%);
+  --c-primary-a20: oklch(0.83 0.15 92 / 20%);
+  --c-primary-a40: oklch(0.83 0.15 92 / 40%);
+  --c-success-a15: oklch(0.74 0.17 150 / 15%);
+  --c-warning-a15: oklch(0.8 0.15 75 / 15%);
+  --c-danger-a15: oklch(0.68 0.2 25 / 15%);
+
+  --gradient-primary: linear-gradient(135deg, var(--c-primary), var(--c-primary-glow));
+  --gradient-hero: linear-gradient(180deg, oklch(0 0 0 / 15%) 0%, oklch(0 0 0 / 55%) 45%, var(--c-bg) 92%);
+  --gradient-card-glow: radial-gradient(120% 90% at 100% 0%, oklch(0.83 0.15 92 / 20%) 0%, transparent 60%);
+
+  /* Tipografia */
+  --font-display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --font-sans: "Barlow", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --tracking-display: 0.03em;
+  --tracking-caps: 0.14em;
+
+  /* Espaçamento e forma */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+  --r-sm: 0.625rem;
+  --r-md: 0.875rem;
+  --r-lg: 1rem;
+  --r-xl: 1.25rem;
+  --r-2xl: 1.5rem;
+  --r-full: 999px;
+
+  /* Alvos de toque (Lei de Fitts / WCAG 2.5.5): mínimo 44px */
+  --touch: 2.75rem;
+
+  /* Sombras */
+  --shadow-card: 0 8px 24px -12px oklch(0 0 0 / 80%);
+  --shadow-raised: 0 18px 40px -18px oklch(0 0 0 / 90%);
+  --shadow-glow: 0 10px 30px -8px oklch(0.83 0.15 92 / 55%);
+  --ring: 0 0 0 3px oklch(0.83 0.15 92 / 45%);
+
+  /* Movimento: durações curtas para feedback, médias para entrada de painéis */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Camadas */
+  --z-sticky: 20;
+  --z-nav: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  /* Áreas seguras (iPhone com notch, barras de gestos) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --sidebar-w: 16.5rem;
+  --sidebar-w-collapsed: 5.25rem;
+  --bottom-nav-h: 4.25rem;
+  --content-max: 76rem;
+}

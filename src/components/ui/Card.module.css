@@ -1,0 +1,52 @@
+.card {
+  position: relative;
+  border-radius: var(--r-2xl);
+  border: 1px solid var(--c-border);
+  background: var(--c-card);
+  padding: var(--sp-5);
+}
+.glow {
+  background-image: var(--gradient-card-glow);
+}
+.flush {
+  padding: 0;
+  overflow: hidden;
+}
+.compact {
+  padding: var(--sp-3);
+}
+/* Cartão clicável: eleva ao passar o mouse e "afunda" ao tocar (affordance + feedback) */
+.interactive {
+  display: block;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    background-color var(--dur-base);
+}
+.interactive:active {
+  transform: scale(0.985);
+}
+@media (hover: hover) {
+  .interactive:hover {
+    transform: translateY(-2px);
+    border-color: var(--c-primary-a40);
+    box-shadow: var(--shadow-raised);
+  }
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.1;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-3);
+}

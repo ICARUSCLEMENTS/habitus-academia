@@ -1,0 +1,75 @@
+.tools {
+  display: grid;
+  gap: var(--sp-3);
+}
+.tools > :first-of-type {
+  max-width: 34rem;
+}
+.grid {
+  list-style: none;
+  display: grid;
+  gap: var(--sp-3);
+}
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr));
+  }
+}
+.card {
+  display: flex;
+  align-items: center;
+  border-radius: var(--r-2xl);
+  border: 1px solid var(--c-border);
+  background: var(--c-card);
+  transition: border-color var(--dur-base), transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base);
+  animation: rise-in 400ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 35ms);
+}
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--c-primary-a40);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-raised);
+  }
+}
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  text-align: left;
+  border-radius: var(--r-2xl);
+}
+.main img {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: var(--r-lg);
+  object-fit: cover;
+}
+.text {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.text strong {
+  line-height: 1.25;
+}
+.text > span:nth-child(2) {
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  padding-right: var(--sp-2);
+}
+.del:not(:disabled):hover {
+  color: var(--c-danger);
+}
+.del:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}

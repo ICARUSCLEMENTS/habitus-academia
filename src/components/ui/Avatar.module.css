@@ -1,0 +1,26 @@
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--c-primary);
+  background: var(--c-accent);
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  color: var(--c-fg);
+  position: relative;
+  user-select: none;
+}
+.status {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 28%;
+  height: 28%;
+  min-width: 0.7rem;
+  min-height: 0.7rem;
+  border-radius: 50%;
+  border: 2px solid var(--c-sidebar);
+}
+.ok { background: var(--c-success); }
+.bad { background: var(--c-danger); }

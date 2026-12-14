@@ -1,0 +1,21 @@
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.delta svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+.good {
+  color: var(--c-success);
+}
+.bad {
+  color: var(--c-danger);
+}
+.same {
+  color: var(--c-subtle);
+}

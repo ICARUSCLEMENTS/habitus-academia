@@ -1,0 +1,128 @@
+.field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+.required {
+  color: var(--c-primary);
+  margin-left: 0.2rem;
+}
+.hint {
+  font-size: var(--fs-xs);
+  color: var(--c-subtle);
+}
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--c-danger);
+  animation: rise-in var(--dur-base) var(--ease-out);
+}
+.error svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+
+.input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-md);
+  border: 1px solid var(--c-input);
+  background: oklch(0.12 0 0 / 70%);
+  font-size: 1rem; /* 16px evita zoom automático no iOS */
+  color: var(--c-fg);
+  transition:
+    border-color var(--dur-base),
+    box-shadow var(--dur-base),
+    background-color var(--dur-base);
+}
+.input::placeholder {
+  color: var(--c-subtle);
+}
+.input:hover {
+  border-color: var(--c-border-strong);
+}
+.input:focus,
+.input:focus-visible {
+  outline: none;
+  border-color: var(--c-primary);
+  box-shadow: var(--ring);
+}
+.input[aria-invalid="true"] {
+  border-color: var(--c-danger);
+}
+.input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px oklch(0.68 0.2 25 / 35%);
+}
+.input:disabled {
+  opacity: 0.6;
+}
+textarea.input {
+  min-height: 6rem;
+  padding: var(--sp-3) var(--sp-4);
+  resize: vertical;
+  line-height: 1.5;
+}
+input[type="date"].input {
+  color-scheme: dark;
+}
+.shake {
+  animation: shake 0.35s var(--ease-in-out);
+}
+
+.withIcon {
+  position: relative;
+}
+.withIcon .input {
+  padding-left: 2.75rem;
+}
+.leadingIcon {
+  position: absolute;
+  left: var(--sp-4);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--c-subtle);
+  pointer-events: none;
+}
+.trailing {
+  position: absolute;
+  right: 0.3rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.withTrailing {
+  position: relative;
+}
+.withTrailing .input {
+  padding-right: 3.25rem;
+}
+.counter {
+  justify-self: end;
+  font-size: var(--fs-xs);
+  color: var(--c-subtle);
+}
+.strength {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.3rem;
+}
+.strength span {
+  height: 0.3rem;
+  border-radius: var(--r-full);
+  background: var(--c-surface);
+  transition: background-color var(--dur-slow) var(--ease-out);
+}

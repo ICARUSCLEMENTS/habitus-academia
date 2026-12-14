@@ -1,0 +1,124 @@
+.tools {
+  display: grid;
+  gap: var(--sp-3);
+}
+.search {
+  position: relative;
+  max-width: 34rem;
+}
+.clear {
+  position: absolute;
+  right: var(--sp-1);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.search input::-webkit-search-cancel-button {
+  display: none;
+}
+.cards {
+  list-style: none;
+  display: grid;
+  gap: var(--sp-2);
+}
+.cards li {
+  animation: rise-in 380ms var(--ease-out) both;
+  animation-delay: calc(min(var(--i), 10) * 35ms);
+}
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--c-border);
+  background: var(--c-card);
+  transition: border-color var(--dur-base), transform var(--dur-fast) var(--ease-out);
+}
+.card:active {
+  transform: scale(0.985);
+}
+.cardText {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+.cardText strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cardText span {
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+.tableWrap {
+  border-radius: var(--r-2xl);
+  border: 1px solid var(--c-border);
+  background: var(--c-card);
+  overflow-x: auto;
+  animation: rise-in 400ms var(--ease-out) both;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+.table th,
+.table td {
+  padding: var(--sp-3) var(--sp-4);
+  text-align: left;
+  border-bottom: 1px solid var(--c-border);
+  white-space: nowrap;
+}
+.table thead th {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--c-subtle);
+  background: var(--c-surface);
+}
+.table tbody tr {
+  position: relative;
+  transition: background var(--dur-fast);
+}
+.table tbody tr:hover {
+  background: oklch(1 0 0 / 3.5%);
+}
+.table tbody tr:last-child > * {
+  border-bottom: none;
+}
+/* A linha inteira é clicável: o link do nome cobre a linha (alvo maior — Lei de Fitts). */
+.nameCell {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.nameCell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.nameCell > span {
+  display: grid;
+}
+.nameCell span span {
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--c-muted);
+}
+.warn {
+  color: var(--c-warning);
+  font-weight: 600;
+}
+.chev {
+  width: 1rem;
+  height: 1rem;
+  color: var(--c-subtle);
+}
+
+/* Colunas secundárias aparecem só em telas largas (divulgação progressiva). */
+@media (max-width: 1279px) {
+  .optional {
+    display: none;
+  }
+}

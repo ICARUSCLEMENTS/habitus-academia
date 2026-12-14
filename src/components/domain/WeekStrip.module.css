@@ -1,0 +1,53 @@
+.strip {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+.day {
+  display: grid;
+  justify-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) 0 var(--sp-3);
+  border-radius: var(--r-lg);
+  animation: rise-in 400ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+.label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--c-subtle);
+}
+.dot {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--r-full);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  background: var(--c-surface);
+  color: var(--c-muted);
+  border: 1px solid var(--c-border);
+}
+.dot svg {
+  width: 1rem;
+  height: 1rem;
+}
+.today {
+  background: var(--c-primary-a10);
+}
+.today .label {
+  color: var(--c-primary);
+}
+.today .dot {
+  border-color: var(--c-primary);
+  color: var(--c-fg);
+}
+.done .dot {
+  background: var(--gradient-primary);
+  border-color: transparent;
+  color: var(--c-primary-fg);
+  animation: pop-in 400ms var(--ease-spring) both;
+}

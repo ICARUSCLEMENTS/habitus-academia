@@ -1,0 +1,12 @@
+.wrap {
+  display: inline-grid;
+  place-items: center;
+}
+.spinner {
+  display: block;
+  border-radius: 50%;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+  opacity: 0.9;
+}
